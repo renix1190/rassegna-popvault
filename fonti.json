@@ -1,0 +1,247 @@
+{
+  "sezioni": [
+    {
+      "slug": "film",
+      "nome": "Film"
+    },
+    {
+      "slug": "serie-tv",
+      "nome": "Serie TV"
+    },
+    {
+      "slug": "fumetti",
+      "nome": "Fumetti"
+    },
+    {
+      "slug": "anime-manga",
+      "nome": "Anime e Manga"
+    },
+    {
+      "slug": "videogiochi",
+      "nome": "Videogiochi"
+    },
+    {
+      "slug": "tecnologia",
+      "nome": "Tecnologia"
+    },
+    {
+      "slug": "giochi-da-tavolo",
+      "nome": "Giochi da Tavolo"
+    }
+  ],
+  "fonti": [
+    {
+      "nome": "Deadline",
+      "url": "https://deadline.com/feed/",
+      "sezione": "film",
+      "mista": true
+    },
+    {
+      "nome": "Variety",
+      "url": "https://variety.com/feed/",
+      "sezione": "film",
+      "mista": true
+    },
+    {
+      "nome": "Hollywood Reporter",
+      "url": "https://www.hollywoodreporter.com/feed/",
+      "sezione": "film",
+      "mista": true
+    },
+    {
+      "nome": "TheWrap",
+      "url": "https://www.thewrap.com/feed/",
+      "sezione": "film",
+      "mista": true
+    },
+    {
+      "nome": "Collider",
+      "url": "https://collider.com/feed/",
+      "sezione": "film",
+      "mista": true
+    },
+    {
+      "nome": "ScreenRant",
+      "url": "https://screenrant.com/feed/",
+      "sezione": "film",
+      "mista": true
+    },
+    {
+      "nome": "SlashFilm",
+      "url": "https://www.slashfilm.com/feed/",
+      "sezione": "film",
+      "mista": true
+    },
+    {
+      "nome": "ComingSoon",
+      "url": "https://www.comingsoon.net/feed",
+      "sezione": "film",
+      "mista": true
+    },
+    {
+      "nome": "JoBlo",
+      "url": "https://www.joblo.com/feed/",
+      "sezione": "film",
+      "mista": true
+    },
+    {
+      "nome": "SuperHeroHype",
+      "url": "https://www.superherohype.com/feed",
+      "sezione": "film",
+      "mista": true
+    },
+    {
+      "nome": "The Direct",
+      "url": "https://thedirect.com/rss",
+      "sezione": "film",
+      "mista": true
+    },
+    {
+      "nome": "Star Wars News Net",
+      "url": "https://www.starwarsnewsnet.com/feed",
+      "sezione": "film",
+      "mista": true
+    },
+    {
+      "nome": "TheOneRing",
+      "url": "https://www.theonering.net/torwp/feed/",
+      "sezione": "film",
+      "mista": true
+    },
+    {
+      "nome": "TVLine",
+      "url": "https://tvline.com/feed/",
+      "sezione": "serie-tv"
+    },
+    {
+      "nome": "ComicBook",
+      "url": "https://comicbook.com/feed/",
+      "sezione": "film",
+      "mista": true
+    },
+    {
+      "nome": "CBR",
+      "url": "https://www.cbr.com/feed/",
+      "sezione": "fumetti",
+      "mista": true
+    },
+    {
+      "nome": "Bleeding Cool",
+      "url": "https://bleedingcool.com/feed/",
+      "sezione": "fumetti",
+      "mista": true
+    },
+    {
+      "nome": "Comics Beat",
+      "url": "https://www.comicsbeat.com/feed/",
+      "sezione": "fumetti"
+    },
+    {
+      "nome": "AIPT",
+      "url": "https://aiptcomics.com/feed/",
+      "sezione": "fumetti",
+      "mista": true
+    },
+    {
+      "nome": "Crunchyroll News",
+      "url": "https://cr-news-api-service.prd.crunchyrollsvc.com/v1/en-US/rss",
+      "sezione": "anime-manga"
+    },
+    {
+      "nome": "GamesRadar",
+      "url": "https://www.gamesradar.com/rss/",
+      "sezione": "videogiochi",
+      "mista": true
+    },
+    {
+      "nome": "Kotaku",
+      "url": "https://kotaku.com/rss",
+      "sezione": "videogiochi"
+    },
+    {
+      "nome": "Polygon",
+      "url": "https://www.polygon.com/rss/index.xml",
+      "sezione": "videogiochi",
+      "mista": true
+    },
+    {
+      "nome": "PC Gamer",
+      "url": "https://www.pcgamer.com/rss/",
+      "sezione": "videogiochi"
+    },
+    {
+      "nome": "Eurogamer",
+      "url": "https://www.eurogamer.net/feed",
+      "sezione": "videogiochi"
+    },
+    {
+      "nome": "VGC",
+      "url": "https://www.videogameschronicle.com/feed/",
+      "sezione": "videogiochi"
+    },
+    {
+      "nome": "Gematsu",
+      "url": "https://www.gematsu.com/feed",
+      "sezione": "videogiochi"
+    },
+    {
+      "nome": "Nintendo Life",
+      "url": "https://www.nintendolife.com/feeds/latest",
+      "sezione": "videogiochi"
+    },
+    {
+      "nome": "Push Square",
+      "url": "https://www.pushsquare.com/feeds/latest",
+      "sezione": "videogiochi"
+    },
+    {
+      "nome": "Insider Gaming",
+      "url": "https://insider-gaming.com/feed/",
+      "sezione": "videogiochi"
+    },
+    {
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "sezione": "tecnologia",
+      "mista": true
+    },
+    {
+      "nome": "Engadget",
+      "url": "https://www.engadget.com/rss.xml",
+      "sezione": "tecnologia",
+      "mista": true
+    },
+    {
+      "nome": "Ars Technica",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "sezione": "tecnologia",
+      "mista": true
+    },
+    {
+      "nome": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/feeds/all",
+      "sezione": "tecnologia"
+    },
+    {
+      "nome": "9to5Mac",
+      "url": "https://9to5mac.com/feed/",
+      "sezione": "tecnologia"
+    },
+    {
+      "nome": "BoardGameGeek News",
+      "url": "https://boardgamegeek.com/rss/blog/1",
+      "sezione": "giochi-da-tavolo"
+    },
+    {
+      "nome": "Wargamer",
+      "url": "https://www.wargamer.com/mainrss.xml",
+      "sezione": "giochi-da-tavolo",
+      "mista": true
+    },
+    {
+      "nome": "Bell of Lost Souls",
+      "url": "https://www.belloflostsouls.net/feed",
+      "sezione": "giochi-da-tavolo"
+    }
+  ]
+}

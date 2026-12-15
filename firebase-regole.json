@@ -1,0 +1,17 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "stanze": {
+      "$stanza": {
+        ".read": "$stanza.length === 32",
+        ".write": "$stanza.length === 32",
+        "notizie": {
+          "$id": {
+            ".validate": "newData.hasChildren(['nome', 'stato', 't']) && newData.child('nome').isString() && newData.child('nome').val().length <= 24 && (newData.child('stato').val() === 'presa' || newData.child('stato').val() === 'fatta')"
+          }
+        }
+      }
+    }
+  }
+}

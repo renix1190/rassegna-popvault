@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#6427A5">
+<title>Rassegna di redazione · PopVault</title>
+<link rel="icon" href="https://popvault.it/wp-content/uploads/2026/09/cropped-Logo-PV-Vault-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f4fb; --card: #ffffff; --ink: #16131e; --muted: #625d6e; --line: #e7e1ef;
+  --viola: #6427a5; --su-viola: #ffffff; --accent: #6427a5; --chip: #f2eaf9;
+  --caldo: #d6336c; --tiepido-bg: #f2eaf9; --tiepido: #5a2096;
+  --ombra: 0 1px 2px rgb(22 19 30 / .05);
+  --titoli: "Space Grotesk", system-ui, sans-serif; --testo: "DM Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #110e17; --card: #1b1724; --ink: #f2eef8; --muted: #a9a2b6; --line: #2d2738;
+    --accent: #b98cf0; --chip: #2a2336; --caldo: #ff6b9a; --tiepido-bg: #2e1f47; --tiepido: #d4b8f7;
+    --ombra: none;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 var(--testo); -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+button { font: inherit; }
+
+/* barra in alto */
+.barra { max-width: 1240px; margin: 0 auto; padding: 16px 16px 0; display: flex; align-items: center; gap: 12px; }
+.logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font: 700 1.25rem/1 var(--titoli); letter-spacing: -.02em; }
+.logo img { height: 32px; width: auto; display: block; }
+.logo span { color: var(--accent); }
+.etichetta { font: 700 .68rem/1 var(--testo); letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: var(--bg); padding: 7px 11px; border-radius: 999px; }
+.chi { margin-left: auto; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 10px 0; font-size: .88rem; }
+.chi b { color: var(--ink); }
+
+/* testata */
+header { max-width: 1240px; margin: 0 auto; padding: 16px; }
+.eroe { background: var(--viola); color: var(--su-viola); border-radius: 22px; padding: 24px; position: relative; overflow: hidden; }
+.eroe::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgb(255 255 255 / .08); }
+.eroe .sopra { font: 700 .72rem/1 var(--testo); letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+h1 { margin: 8px 0 0; font: 700 clamp(1.6rem, 4vw, 2.3rem)/1.08 var(--titoli); letter-spacing: -.03em; text-wrap: balance; }
+.stato { margin: 10px 0 0; font-size: .95rem; opacity: .92; position: relative; z-index: 1; }
+.vecchia { background: #fff; color: #d6336c; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+
+/* scelta della sezione */
+#home { max-width: 1240px; margin: 0 auto; padding: 8px 16px 40px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+#home h2 { grid-column: 1 / -1; margin: 4px 0 0; font: 700 1.15rem/1.2 var(--titoli); }
+#home a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; color: var(--ink); text-decoration: none; box-shadow: var(--ombra); transition: border-color .15s, transform .1s; }
+#home a:active { transform: scale(.98); }
+@media (hover: hover) { #home a:hover { border-color: var(--viola); } }
+#home a strong { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font: 700 1.25rem/1.2 var(--titoli); letter-spacing: -.01em; }
+#home a strong small { font: 500 .85rem/1 var(--testo); color: var(--muted); white-space: nowrap; }
+#home a span { margin-top: 8px; color: var(--muted); font-size: .9rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#home a.tutte { background: none; box-shadow: none; border-style: dashed; }
+body[data-vista="home"] nav, body[data-vista="home"] main { display: none; }
+body:not([data-vista="home"]) #home { display: none; }
+
+/* menu delle sezioni */
+nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav > div { max-width: 1240px; margin: 0 auto; padding: 12px 16px; display: flex; gap: 8px; align-items: center; }
+#nav { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; min-width: 0; padding: 2px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent); }
+#nav::-webkit-scrollbar { display: none; }
+#nav a:first-child { margin-left: 12px; } #nav a:last-child { margin-right: 12px; }
+nav a { flex: 0 0 auto; padding: 8px 14px; border-radius: 999px; background: var(--chip); color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 500; transition: background-color .15s, color .15s; }
+nav a small { opacity: .6; margin-left: 6px; font-variant-numeric: tabular-nums; }
+nav a.attiva { background: var(--viola); color: #fff; }
+nav a.indietro { flex: 0 0 auto; background: var(--bg); border: 1px solid var(--line); font-weight: 700; }
+@media (hover: hover) { nav a:not(.indietro):hover { background: var(--viola); color: #fff; } }
+
+/* notizie */
+main { max-width: 1240px; margin: 0 auto; padding: 16px 16px 40px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); align-items: start; }
+body[data-vista="sezione"] main { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  body[data-vista="sezione"] section > ol, body[data-vista="sezione"] section > details > ol {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: start;
+  }
+  body[data-vista="sezione"] section > ol > li:nth-child(2) { border-top: 0; }
+}
+section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 4px 20px 12px; box-shadow: var(--ombra); }
+section h2 { margin: 16px 0 4px; font: 700 1.3rem/1.15 var(--titoli); letter-spacing: -.02em; display: flex; align-items: baseline; gap: 10px; }
+section h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; align-self: center; }
+section h2 small { margin-left: auto; color: var(--muted); font: 500 .78rem/1 var(--testo); }
+ol { list-style: none; margin: 0; padding: 0; }
+li { display: grid; grid-template-columns: 30px 1fr; gap: 4px; padding: 14px 0; border-top: 1px solid var(--line); }
+li:first-child { border-top: 0; }
+.n { color: var(--accent); font: 700 1rem/1.3 var(--titoli); font-variant-numeric: tabular-nums; }
+.titolo { color: var(--ink); font: 700 1.02rem/1.3 var(--titoli); letter-spacing: -.01em; text-decoration: none; text-wrap: pretty; }
+.titolo:visited { color: var(--muted); }
+@media (hover: hover) { .titolo:hover { color: var(--accent); } }
+.sommario { margin: 6px 0 0; color: var(--muted); font-size: .88rem; }
+.meta { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .78rem; color: var(--muted); }
+.caldo, .tiepido { font-weight: 700; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
+.caldo { background: var(--caldo); color: #fff; }
+.tiepido { background: var(--tiepido-bg); color: var(--tiepido); }
+.fonte { background: var(--chip); color: var(--ink); padding: 3px 10px; border-radius: 999px; text-decoration: none; font-weight: 500; transition: background-color .15s, color .15s; }
+@media (hover: hover) { .fonte:hover { background: var(--viola); color: #fff; } }
+.piu { font-weight: 700; border: 0; cursor: pointer; background: var(--tiepido-bg); color: var(--tiepido); padding: 3px 10px; border-radius: 999px; font-size: inherit; }
+.fonte:active, nav a:active, .piu:active, .btn:active { transform: scale(.97); }
+.azioni { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.segni { display: contents; }
+.btn { font: 700 .82rem/1 var(--testo); border: 0; cursor: pointer; border-radius: 999px; padding: 9px 14px; background: var(--chip); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; transition: transform .1s, background-color .15s; }
+.btn.pieno { background: var(--viola); color: #fff; }
+.btn.grande { padding: 15px 18px; font-size: 1rem; justify-content: center; }
+.btn[disabled] { opacity: .6; cursor: default; }
+.segno { font-size: .82rem; font-weight: 700; padding: 7px 11px; border-radius: 999px; background: var(--tiepido-bg); color: var(--tiepido); }
+.segno.fatta { background: var(--chip); color: var(--muted); }
+li.fatta > .n, li.fatta > div > .titolo, li.fatta > div > .sommario, li.fatta > div > .meta { opacity: .45; }
+li.fatta > div > .titolo { text-decoration: line-through; }
+details { border-top: 1px solid var(--line); margin-top: 2px; }
+details.argomento { border-top: 0; margin-top: 8px; }
+details.argomento > summary { padding: 6px 0; }
+ol.sotto { margin: 4px 0 0; padding-left: 12px; border-left: 2px solid var(--line); }
+ol.sotto li { grid-template-columns: 18px 1fr; }
+summary { cursor: pointer; padding: 14px 0 6px; color: var(--accent); font-size: .9rem; font-weight: 700; }
+.vuoto { color: var(--muted); padding: 12px 0; font-size: .9rem; }
+footer { max-width: 1240px; margin: 0 auto; padding: 0 16px 48px; color: var(--muted); font-size: .82rem; }
+footer .ko { color: var(--caldo); }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+/* accesso */
+body.chiuso > :not(.accesso):not(script) { display: none !important; }
+.accesso { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; }
+.scheda { width: min(100%, 380px); display: grid; gap: 14px; }
+.scheda .titolone { margin: 8px 0 0; font: 700 1.6rem/1.1 var(--titoli); letter-spacing: -.02em; }
+.scheda p { margin: 0; color: var(--muted); }
+.scheda label { display: grid; gap: 6px; font-size: .85rem; font-weight: 700; }
+.scheda input { font: 500 16px/1.2 var(--testo); color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 13px 14px; width: 100%; }
+.scheda input:focus { outline: none; border-color: var(--accent); }
+.scheda .errore { color: var(--caldo); font-weight: 700; }
+
+/* finestra immagini */
+dialog { border: 0; padding: 0; border-radius: 20px; background: var(--card); color: var(--ink); width: min(100% - 24px, 760px); max-height: calc(100dvh - 24px); }
+dialog::backdrop { background: rgb(10 8 14 / .6); }
+.d-testa { position: sticky; top: 0; background: var(--card); display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); z-index: 1; }
+.d-testa strong { font: 700 1rem/1.25 var(--titoli); }
+.d-testa .btn { margin-left: auto; }
+.d-corpo { padding: 16px; display: grid; gap: 16px; }
+.d-corpo figure { margin: 0; display: grid; gap: 8px; }
+.d-corpo img { width: 100%; border-radius: 12px; background: var(--chip); display: block; }
+.d-corpo figcaption { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .82rem; color: var(--muted); }
+
+/* avvisi */
+.avviso { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: .9rem; z-index: 20; box-shadow: 0 6px 24px rgb(0 0 0 / .2); max-width: calc(100% - 32px); }
+.nuove { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 20; display: flex; gap: 10px; align-items: center; background: var(--viola); color: #fff; padding: 8px 8px 8px 16px; border-radius: 999px; font-weight: 700; font-size: .9rem; box-shadow: 0 6px 24px rgb(0 0 0 / .25); }
+.nuove .btn { background: #fff; color: var(--viola); }
+</style>
+</head>
+<body class="chiuso" data-vista="home">
+
+<form class="accesso" id="accesso" hidden>
+  <div class="scheda">
+    <span class="logo"><img src="https://popvault.it/wp-content/themes/popvault-editorial/assets/images/popvault-logo.png" alt="PopVault" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'PopVault'}))"></span>
+    <p class="titolone">Rassegna di redazione</p>
+    <p id="a-spiega">Accesso riservato alla redazione. Te lo chiedo solo la prima volta su questo dispositivo.</p>
+    <label>Il tuo nome
+      <input id="a-nome" autocomplete="given-name" required maxlength="24" placeholder="Come ti vedono gli altri"></label>
+    <label id="a-pw-box">Password di redazione
+      <input id="a-pw" type="password" autocomplete="current-password"></label>
+    <p class="errore" id="a-err" role="alert" hidden>Password non corretta.</p>
+    <button class="btn pieno grande" type="submit" id="a-vai">Entra</button>
+  </div>
+</form>
+
+<dialog id="scheda">
+  <div class="d-testa"><strong id="d-titolo"></strong><button class="btn" type="button" id="d-chiudi">Chiudi</button></div>
+  <div class="d-corpo" id="d-corpo"></div>
+</dialog>
+
+<div class="barra">
+  <a class="logo" href="https://popvault.it/" target="_blank" rel="noopener"><img src="https://popvault.it/wp-content/themes/popvault-editorial/assets/images/popvault-logo.png" alt="PopVault" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'PopVault'}))"></a>
+  <span class="etichetta">Redazione</span>
+  <button class="chi" id="chi" type="button" title="Cambia nome o esci" hidden></button>
+</div>
+<header>
+  <div class="eroe">
+    <div class="sopra">Rassegna</div>
+    <h1>Le notizie da fare oggi</h1>
+    <p class="stato" id="stato"></p>
+  </div>
+</header>
+<div id="home"></div>
+<nav><div><a href="#home" class="indietro">← Sezioni</a><div id="nav"></div></div></nav>
+<main id="main"></main>
+<footer id="footer"></footer>
+
+<script>
+const DATI = /*DATI*/null;
+const CONFIG = /*CONFIG*/null || { accesso: null, db: "" };
+const MEMORIA = "pv-rassegna";
+const SCADENZA_PRESA = 6 * 3600;  // una notizia presa e non chiusa torna libera dopo 6 ore
+let io = null;                    // { nome, chiave }
+let segni = {};                   // id articolo -> { nome, stato: "presa" | "fatta", t }
+const righe = [];                 // per ridisegnare i segni
+
+// ---------- piccoli aiuti ----------
+const $ = id => document.getElementById(id);
+const el = (tag, attr = {}, ...figli) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attr)) k === "class" ? (e.className = v) : e.setAttribute(k, v);
+  e.append(...figli.filter(f => f !== null && f !== undefined));
+  return e;
+};
+const fuori = (href, classe, testo) => el("a", { href, class: classe, target: "_blank", rel: "noopener noreferrer" }, testo);
+const adesso = () => Math.round(Date.now() / 1000);
+const leggi = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const salva = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+function quantoFa(s) {
+  const min = Math.max(0, Math.round((Date.now() / 1000 - s) / 60));
+  if (min < 1) return "adesso";
+  if (min < 60) return min + " min fa";
+  const ore = Math.round(min / 60);
+  if (ore < 24) return ore === 1 ? "1 ora fa" : ore + " ore fa";
+  return "ieri";
+}
+
+function avviso(testo) {
+  document.querySelector(".avviso")?.remove();
+  const a = el("div", { class: "avviso", role: "status" }, testo);
+  (document.querySelector("dialog[open]") || document.body).append(a);
+  setTimeout(() => a.remove(), 4000);
+}
+
+// ---------- una notizia ----------
+function voce(n, posizione) {
+  const meta = el("div", { class: "meta" });
+  if (n.fonti.length > 1)
+    meta.append(el("span", { class: n.fonti.length >= 3 ? "caldo" : "tiepido" }, n.fonti.length + " fonti"));
+  meta.append(el("span", {}, quantoFa(n.data)));
+  const MAX = 3;
+  n.fonti.forEach((f, i) => {
+    const chip = fuori(f.link, "fonte", f.nome);
+    if (i >= MAX) chip.hidden = true;
+    meta.append(chip);
+  });
+  if (n.fonti.length > MAX) {
+    const piu = el("button", { class: "piu", type: "button", "aria-label": "Mostra le altre fonti" }, "+" + (n.fonti.length - MAX));
+    piu.addEventListener("click", () => { meta.querySelectorAll(".fonte[hidden]").forEach(c => (c.hidden = false)); piu.remove(); });
+    meta.append(piu);
+  }
+  const segniBox = el("span", { class: "segni" });
+  const azioni = el("div", { class: "azioni" }, segniBox);
+  if (n.img && n.img.length) {
+    const b = el("button", { class: "btn", type: "button" }, n.img.length === 1 ? "Immagine" : n.img.length + " immagini");
+    b.addEventListener("click", () => apriImmagini(n));
+    azioni.append(b);
+  }
+  azioni.append(fuori("https://translate.google.com/translate?sl=auto&tl=it&u=" + encodeURIComponent(n.link), "btn", "Leggi in italiano"));
+  const corpo = el("div", {}, fuori(n.link, "titolo", n.titolo),
+    n.sommario ? el("p", { class: "sommario" }, n.sommario) : null, meta, azioni);
+  const li = el("li", {}, el("span", { class: "n" }, String(posizione)), corpo);
+  righe.push({ n, li, segniBox });
+  return li;
+}
+
+function immagine(url) {   // se il sito non la lascia caricare, sparisce la scheda intera
+  const img = el("img", { src: url, alt: "", loading: "lazy", referrerpolicy: "no-referrer" });
+  img.addEventListener("error", () => img.closest("figure")?.remove());
+  return img;
+}
+
+function apriImmagini(n) {
+  $("d-titolo").textContent = n.titolo;
+  $("d-corpo").replaceChildren(...n.img.map(i => el("figure", {},
+    immagine(i.url),
+    el("figcaption", {}, "Da " + i.fonte, fuori(i.url, "btn", "Apri a piena grandezza")))));
+  $("scheda").showModal();
+}
+$("d-chiudi").addEventListener("click", () => $("scheda").close());
+$("scheda").addEventListener("click", e => { if (e.target === $("scheda")) $("scheda").close(); });
+
+// ---------- la pagina ----------
+function disegna() {
+  if (!DATI) { $("stato").textContent = "Nessun dato: esegui build.py per generare la pagina."; return; }
+  const agg = new Date(DATI.aggiornato * 1000);
+  const ora = agg.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+  const giorno = agg.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+  $("stato").replaceChildren("Aggiornata ", el("strong", {}, giorno + " alle " + ora),
+    " · notizie delle ultime " + (DATI.ore || 36) + " ore, le più riprese in alto · si aggiorna ogni ora dalle 8 alle 22");
+  const h = new Date().getHours();
+  if (adesso() - DATI.aggiornato > 2.5 * 3600 && h >= 9 && h <= 22)
+    $("stato").append(" · ", el("span", { class: "vecchia" }, "ultimo aggiornamento " + quantoFa(DATI.aggiornato)));
+
+  const home = $("home"), nav = $("nav"), main = $("main");
+  home.append(el("h2", {}, "Scegli la tua sezione"));
+  for (const s of DATI.sezioni) {
+    home.append(el("a", { href: "#" + s.slug },
+      el("strong", {}, s.nome, el("small", {}, s.totale + " notizie")),
+      el("span", {}, s.top[0] ? s.top[0].titolo : "Niente di nuovo nelle ultime ore.")));
+    nav.append(el("a", { href: "#" + s.slug }, s.nome, el("small", {}, String(s.totale))));
+  }
+  const totale = DATI.sezioni.reduce((t, s) => t + s.totale, 0);
+  home.append(el("a", { href: "#tutte", class: "tutte" },
+    el("strong", {}, "Tutte le sezioni", el("small", {}, totale + " notizie")),
+    el("span", {}, "La rassegna completa, una sezione dopo l'altra.")));
+
+  for (const s of DATI.sezioni) {
+    const sez = el("section", { id: s.slug }, el("h2", {}, s.nome, el("small", {}, s.totale + " notizie")));
+    if (!s.top.length) sez.append(el("p", { class: "vuoto" }, "Niente di nuovo nelle ultime ore."));
+    const resto = s.resto || [], argomenti = s.argomenti || [];
+    // Le notizie sullo stesso argomento stanno insieme: la più ripresa in vista, le altre sotto.
+    const perArg = new Map();
+    for (const n of [...s.top, ...s.altre, ...resto])
+      if (n.arg !== undefined) perArg.set(n.arg, [...(perArg.get(n.arg) || []), n]);
+    let posizione = 0;
+    const riempi = (lista, notizie) => {
+      let quante = 0;
+      for (const n of notizie) {
+        const gruppo = n.arg === undefined ? null : perArg.get(n.arg);
+        if (gruppo && gruppo.fatto) continue;
+        const li = voce(n, ++posizione);
+        quante++;
+        if (gruppo && gruppo.length > 1) {
+          gruppo.fatto = true;
+          const sotto = el("ol", { class: "sotto" });
+          gruppo.filter(m => m !== n).forEach(m => sotto.append(voce(m, "·")));
+          const k = gruppo.length - 1, nome = (argomenti[n.arg] || {}).nome || "questo argomento";
+          li.lastChild.append(el("details", { class: "argomento" },
+            el("summary", {}, (k === 1 ? "Un'altra notizia su " : "Altre " + k + " notizie su ") + nome), sotto));
+        }
+        lista.append(li);
+      }
+      return quante;
+    };
+    const lista = el("ol");
+    riempi(lista, s.top);
+    sez.append(lista);
+    for (const [notizie, etichetta] of [[s.altre, "Altre # notizie"], [resto, "Tutte le altre # notizie della sezione"]]) {
+      const ol = el("ol"), k = riempi(ol, notizie);
+      if (k) sez.append(el("details", {}, el("summary", {}, k === 1 ? "Un'altra notizia" : etichetta.replace("#", k)), ol));
+    }
+    main.append(sez);
+  }
+
+  const ok = DATI.fonti.filter(f => !f.errore), ko = DATI.fonti.filter(f => f.errore);
+  $("footer").append(el("p", {}, "Fonti lette (" + ok.length + "): " + ok.map(f => f.nome).join(", ") + "."));
+  if (ko.length) $("footer").append(el("p", { class: "ko" }, "Non raggiunte in questo giro: " + ko.map(f => f.nome).join(", ") + "."));
+}
+
+// ---------- viste: sezioni, una sezione, tutte ----------
+function vista() {
+  let quale = location.hash.slice(1);
+  if (!quale) quale = leggi("pv-sezione") || "home";
+  const sezioni = DATI ? DATI.sezioni.map(s => s.slug) : [];
+  if (quale !== "tutte" && !sezioni.includes(quale)) quale = "home";
+  document.body.dataset.vista = quale === "home" ? "home" : quale === "tutte" ? "tutte" : "sezione";
+  document.querySelectorAll("main > section").forEach(s => (s.hidden = document.body.dataset.vista === "sezione" && s.id !== quale));
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("attiva", a.getAttribute("href") === "#" + quale));
+  salva("pv-sezione", quale === "home" ? null : quale);
+  document.querySelector("nav a.attiva")?.scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+addEventListener("hashchange", vista);
+
+// ---------- "La prendo io": segni condivisi su Firebase ----------
+const percorso = id => CONFIG.db + "/stanze/" + io.chiave + "/notizie" + (id ? "/" + id : "") + ".json";
+
+function segnoDi(n) {   // il segno vale per la notizia, su uno qualsiasi dei suoi articoli
+  let scelto = null;
+  for (const f of n.fonti) {
+    const s = segni[f.id];
+    if (!s || !s.nome) continue;
+    if (s.stato !== "fatta" && adesso() - s.t > SCADENZA_PRESA) continue;
+    if (!scelto || (s.stato === "fatta" && scelto.stato !== "fatta") || (s.stato === scelto.stato && s.t > scelto.t))
+      scelto = { ...s, id: f.id };
+  }
+  return scelto;
+}
+
+function ridisegnaSegni() {
+  if (!CONFIG.db || !io) return;
+  for (const { n, li, segniBox } of righe) {
+    const s = segnoDi(n), mio = s && s.nome === io.nome;
+    li.classList.toggle("fatta", !!s && s.stato === "fatta");
+    const bottone = (testo, classe, azione) => {
+      const b = el("button", { class: "btn " + classe, type: "button" }, testo);
+      b.addEventListener("click", azione);
+      return b;
+    };
+    const mia = stato => ({ nome: io.nome, stato, t: adesso(), titolo: n.titolo.slice(0, 120) });
+    if (!s) segniBox.replaceChildren(bottone("La prendo io", "pieno", () => scrivi(n.fonti[0].id, mia("presa"))));
+    else if (s.stato === "fatta") {
+      segniBox.replaceChildren(el("span", { class: "segno fatta" }, "✓ Fatta da " + (mio ? "te" : s.nome)));
+      if (mio) segniBox.append(bottone("Annulla", "", () => scrivi(s.id, null)));
+    } else if (mio) segniBox.replaceChildren(el("span", { class: "segno" }, "La stai scrivendo tu"),
+      bottone("Fatta", "pieno", () => scrivi(s.id, mia("fatta"))), bottone("Lascia", "", () => scrivi(s.id, null)));
+    else segniBox.replaceChildren(el("span", { class: "segno" }, s.nome + " la sta scrivendo · " + quantoFa(s.t)));
+  }
+}
+
+async function scrivi(id, valore) {
+  const prima = segni[id];
+  if (valore && valore.stato === "presa" && prima && prima.nome !== io.nome &&
+      (prima.stato === "fatta" || adesso() - prima.t <= SCADENZA_PRESA)) {
+    avviso(prima.nome + " l'ha già presa.");
+    return;
+  }
+  if (valore) segni[id] = valore; else delete segni[id];
+  ridisegnaSegni();
+  try {
+    const r = await fetch(percorso(id), valore ? { method: "PUT", body: JSON.stringify(valore) } : { method: "DELETE" });
+    if (!r.ok) throw new Error(r.status);
+  } catch {
+    if (prima) segni[id] = prima; else delete segni[id];
+    ridisegnaSegni();
+    avviso("Non sono riuscito a salvare. Riprova.");
+  }
+}
+
+function collega() {
+  if (!CONFIG.db || !io) return;
+  ridisegnaSegni();
+  const flusso = new EventSource(percorso());
+  let primo = true;
+  const applica = e => {
+    const { path, data } = JSON.parse(e.data);
+    if (path === "/") {
+      if (e.type === "put") segni = data || {};
+      else for (const [k, v] of Object.entries(data || {})) v === null ? delete segni[k] : (segni[k] = v);
+    } else {
+      const [id, campo] = path.slice(1).split("/");
+      if (campo) (segni[id] ||= {})[campo] = data;
+      else if (data === null) delete segni[id];
+      else segni[id] = e.type === "patch" ? { ...segni[id], ...data } : data;
+    }
+    ridisegnaSegni();
+    if (primo) {   // pulizia: i segni più vecchi di tre giorni non servono più
+      primo = false;
+      for (const [id, s] of Object.entries(segni))
+        if (!s || !s.t || adesso() - s.t > 3 * 86400) fetch(percorso(id), { method: "DELETE" }).catch(() => {});
+    }
+  };
+  flusso.addEventListener("put", applica);
+  flusso.addEventListener("patch", applica);
+  setInterval(ridisegnaSegni, 60000);
+}
+
+// ---------- avviso quando arriva una rassegna nuova ----------
+function controllaNovita() {
+  if (!DATI || location.protocol === "file:") return;
+  setInterval(async () => {
+    try {
+      const r = await fetch("versione.json?t=" + Date.now(), { cache: "no-store" });
+      const v = await r.json();
+      if (v.aggiornato > DATI.aggiornato && !document.querySelector(".nuove")) {
+        const b = el("button", { class: "btn", type: "button" }, "Aggiorna");
+        b.addEventListener("click", () => location.reload());
+        document.body.append(el("div", { class: "nuove", role: "status" }, "Ci sono notizie nuove", b));
+      }
+    } catch {}
+  }, 5 * 60 * 1000);
+}
+
+// ---------- accesso ----------
+async function impronta(password) {
+  const enc = new TextEncoder();
+  const k = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", salt: enc.encode(CONFIG.accesso.sale), iterations: 200000, hash: "SHA-256" }, k, 384);
+  const hex = [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, "0")).join("");
+  return { verifica: hex.slice(0, 32), chiave: hex.slice(32, 64) };
+}
+
+function entra(chi) {
+  io = chi;
+  document.body.classList.remove("chiuso");
+  $("accesso").hidden = true;
+  if (chi && chi.nome) {
+    $("chi").hidden = false;
+    $("chi").replaceChildren("Sei ", el("b", {}, chi.nome));
+  }
+  if (!document.querySelector("main section")) { disegna(); controllaNovita(); }
+  vista();
+  collega();
+}
+
+$("chi").addEventListener("click", () => {
+  if (!confirm("Vuoi uscire? Al prossimo accesso ti chiederò di nuovo nome" + (CONFIG.accesso ? " e password." : "."))) return;
+  salva(MEMORIA, null);
+  location.reload();
+});
+
+$("accesso").addEventListener("submit", async e => {
+  e.preventDefault();
+  const nome = $("a-nome").value.trim().slice(0, 24);
+  if (!nome) return;
+  let chiave = "pubblica".padEnd(32, "0");
+  if (CONFIG.accesso) {
+    $("a-vai").disabled = true;
+    $("a-vai").textContent = "Controllo…";
+    const esito = await impronta($("a-pw").value);
+    $("a-vai").disabled = false;
+    $("a-vai").textContent = "Entra";
+    if (esito.verifica !== CONFIG.accesso.verifica) { $("a-err").hidden = false; $("a-pw").select(); return; }
+    chiave = esito.chiave;
+  }
+  const chi = { nome, chiave, verifica: CONFIG.accesso ? CONFIG.accesso.verifica : null };
+  salva(MEMORIA, chi);
+  entra(chi);
+});
+
+(function avvio() {
+  const ricordato = leggi(MEMORIA);
+  const valido = ricordato && ricordato.nome &&
+    (!CONFIG.accesso || ricordato.verifica === CONFIG.accesso.verifica);
+  if (valido) return entra(ricordato);
+  if (!CONFIG.accesso && !CONFIG.db) return entra(null);   // pagina aperta, niente nomi
+  if (!CONFIG.accesso) {
+    $("a-pw-box").hidden = true;
+    $("a-spiega").textContent = "Dimmi il tuo nome, così gli altri vedono quali notizie hai preso.";
+  } else $("a-pw").required = true;
+  $("accesso").hidden = false;
+  $("a-nome").focus();
+})();
+</script>
+</body>
+</html>
