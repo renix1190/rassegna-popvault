@@ -1,0 +1,44 @@
+name: Rassegna
+
+on:
+  schedule:
+    # Ogni ora dalle 8 alle 22 ora italiana (GitHub usa l'ora UTC).
+    - cron: "7 6-21 * * *"
+  workflow_dispatch:      # tasto "Run workflow" per aggiornarla a mano
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: rassegna
+  cancel-in-progress: true
+
+jobs:
+  costruisci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.pubblica.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Raccoglie le notizie
+        env:
+          RASSEGNA_PASSWORD: ${{ secrets.RASSEGNA_PASSWORD }}
+          FIREBASE_URL: ${{ secrets.FIREBASE_URL }}
+        run: python build.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sito
+      - id: pubblica
+        uses: actions/deploy-pages@v4
