@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.pubblica.outputs.page_url }}
+      url: ${{ steps.pubblica.outputs.page_url || steps.pubblica2.outputs.page_url }}
     steps:
       - name: Controlla l'ora (si lavora dalle 8 alle 22, ora italiana)
         id: ora
@@ -66,6 +66,13 @@ jobs:
           path: sito
       - id: pubblica
         if: steps.ora.outputs.lavora == 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      # A volte GitHub non vede subito il pacchetto appena caricato: si riprova.
+      - if: steps.ora.outputs.lavora == 'true' && steps.pubblica.outcome == 'failure'
+        run: sleep 30
+      - id: pubblica2
+        if: steps.ora.outputs.lavora == 'true' && steps.pubblica.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
   prossimo:
