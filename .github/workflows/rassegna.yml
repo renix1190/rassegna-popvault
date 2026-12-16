@@ -1,10 +1,18 @@
 name: Rassegna
 
+# Ogni giro, finito il lavoro, fa partire da solo quello dell'ora dopo:
+# così l'aggiornamento non dipende dagli orari programmati di GitHub,
+# che sui repository piccoli spesso saltano. L'orario qui sotto resta
+# come riserva: se la catena si interrompe, la fa ripartire.
 on:
   schedule:
-    # Ogni ora dalle 8 alle 22 ora italiana (GitHub usa l'ora UTC).
     - cron: "7 6-21 * * *"
-  workflow_dispatch:      # tasto "Run workflow" per aggiornarla a mano
+  workflow_dispatch:
+    inputs:
+      forza:
+        description: "Aggiorna subito anche fuori orario"
+        type: boolean
+        default: true
   push:
     branches: [main]
 
@@ -12,6 +20,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: rassegna
@@ -25,20 +34,62 @@ jobs:
       name: github-pages
       url: ${{ steps.pubblica.outputs.page_url }}
     steps:
+      - name: Controlla l'ora (si lavora dalle 8 alle 22, ora italiana)
+        id: ora
+        run: |
+          h=$(TZ=Europe/Rome date +%-H)
+          if [ "$h" -ge 8 ] && [ "$h" -le 22 ] || [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.forza }}" = "true" ]; then
+            echo "lavora=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "lavora=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.ora.outputs.lavora == 'true'
       - uses: actions/setup-python@v5
+        if: steps.ora.outputs.lavora == 'true'
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - if: steps.ora.outputs.lavora == 'true'
+        run: pip install -r requirements.txt
       - name: Raccoglie le notizie
+        if: steps.ora.outputs.lavora == 'true'
         env:
           RASSEGNA_PASSWORD: ${{ secrets.RASSEGNA_PASSWORD }}
           FIREBASE_URL: ${{ secrets.FIREBASE_URL }}
         run: python build.py
       - uses: actions/configure-pages@v5
+        if: steps.ora.outputs.lavora == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.ora.outputs.lavora == 'true'
         with:
           path: sito
       - id: pubblica
+        if: steps.ora.outputs.lavora == 'true'
         uses: actions/deploy-pages@v4
+
+  prossimo:
+    needs: costruisci
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Aspetta il prossimo giro e lo fa partire
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ora=$(date +%s)
+          h=$(TZ=Europe/Rome date +%-H)
+          if [ "$h" -ge 22 ]; then
+            meta=$(TZ=Europe/Rome date -d "tomorrow 08:07" +%s)
+          elif [ "$h" -lt 7 ]; then
+            meta=$(TZ=Europe/Rome date -d "today 08:07" +%s)
+          else
+            meta=$(TZ=Europe/Rome date -d "$(TZ=Europe/Rome date +%H):07" +%s)
+            while [ $((meta - ora)) -lt 600 ]; do meta=$((meta + 3600)); done
+          fi
+          attesa=$((meta - ora))
+          [ "$attesa" -gt 20400 ] && attesa=20400   # al massimo 5 ore e 40 per giro
+          echo "Prossimo giro tra $((attesa / 60)) minuti"
+          sleep "$attesa"
+          gh workflow run rassegna.yml --repo "${{ github.repository }}" --ref main -f forza=false
